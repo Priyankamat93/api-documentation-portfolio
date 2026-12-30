@@ -20,19 +20,26 @@ This repository showcases practical projects demonstrating my understanding of R
 ## Projects
 
 ### 1. REST API Documentation
-A practical API documentation sample covering endpoints, request parameters, authentication, response structures and error handling.
 
-*Coming soon.*
+A practical User Management API guide covering endpoints,
+request parameters, authentication, request and response
+examples, pagination and error handling.
+
+[View API Documentation](docs/user-management-api.md)
 
 ### 2. OpenAPI Specification
-An example OpenAPI specification demonstrating how API definitions can be structured and maintained.
 
-*Coming soon.*
+An OpenAPI 3.0.3 specification defining the User Management
+API endpoints, schemas, authentication and response codes.
+
+[View OpenAPI YAML](openapi/user-management.yaml)
 
 ### 3. Developer and SDK Documentation
-A developer-focused guide covering installation, configuration and API usage.
 
-*Coming soon.*
+A developer-focused guide covering installation,
+configuration and API usage.
+
+Planned project.
 
 ## Tools and Technologies
 
