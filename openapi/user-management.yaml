@@ -81,6 +81,9 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateUserRequest'
+            example:
+              name: Priya Sharma
+              email: priya@example.com
       responses:
         '201':
           description: User created successfully
