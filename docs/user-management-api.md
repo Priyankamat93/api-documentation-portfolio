@@ -37,18 +37,30 @@ Requests without a valid access token may receive an HTTP `401 Unauthorized` res
 | PATCH | `/users/{userId}` | Update an existing user |
 | DELETE | `/users/{userId}` | Delete a user |
 
+
 ## 5. Retrieve All Users
 
-Retrieves a list of users registered in the system.
+Retrieves a paginated list of users registered in the system.
 
 **HTTP Method:** `GET`
 
 **Endpoint:** `/users`
 
+### Query Parameters
+
+The following query parameters can be used to control pagination.
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| page | Integer | No | 1 | Page number to retrieve. Minimum value is 1. |
+| limit | Integer | No | 10 | Maximum number of users to return. Minimum value is 1 and maximum value is 100. |
+
 ### Example Request
 
+The following example retrieves the second page of users, with up to 25 records per page.
+
 ```http
-GET /v1/users HTTP/1.1
+GET /v1/users?page=2&limit=25 HTTP/1.1
 Host: api.example.com
 Authorization: Bearer YOUR_ACCESS_TOKEN
 Accept: application/json
@@ -62,30 +74,45 @@ Accept: application/json
 {
   "data": [
     {
-      "id": 101,
+      "id": 126,
       "name": "Alex Morgan",
       "email": "alex@example.com",
       "status": "active"
     },
     {
-      "id": 102,
+      "id": 127,
       "name": "Sam Taylor",
       "email": "sam@example.com",
       "status": "active"
     }
-  ]
+  ],
+  "pagination": {
+    "currentPage": 2,
+    "limit": 25,
+    "totalRecords": 50,
+    "totalPages": 2
+  }
 }
 ```
 
-## 6. Error Responses
+### Response Fields
+
+| Field | Type | Description |
+|---|---|---|
+| data | Array | Contains the user records returned by the API. |
+| pagination | Object | Contains pagination information. |
+| currentPage | Integer | Current page number. |
+| limit | Integer | Maximum number of records requested per page. |
+| totalRecords | Integer | Total number of user records available. |
+| totalPages | Integer | Total number of pages available. |
+
+### Error Responses
 
 | Status Code | Description |
 |---|---|
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Resource Not Found |
-| 500 | Internal Server Error |
+| 400 | Invalid pagination parameters. |
+| 401 | Unauthorized. |
+
 
 ## 7. Notes
 
