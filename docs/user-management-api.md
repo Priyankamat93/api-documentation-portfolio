@@ -114,6 +114,80 @@ Accept: application/json
 | 401 | Unauthorized. |
 
 
+## 6. Create a New User
+
+Creates a new user record in the system.
+
+**HTTP Method:** `POST`
+
+**Endpoint:** `/users`
+
+### Request Headers
+
+| Header | Required | Description |
+|---|---|---|
+| Authorization | Yes | Bearer token used to authenticate the request. |
+| Content-Type | Yes | Specifies the request body format as `application/json`. |
+| Accept | No | Specifies the expected response format. |
+
+### Request Body
+
+The API accepts a JSON object containing the user's information.
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| name | String | Yes | Full name of the user. |
+| email | String | Yes | Email address of the user. |
+
+### Example Request
+
+```http
+POST /v1/users HTTP/1.1
+Host: api.example.com
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json
+Accept: application/json
+```
+
+**Request Body:**
+
+```json
+{
+  "name": "Priya Sharma",
+  "email": "priya@example.com"
+}
+```
+
+### Example Response
+
+**Status Code:** `201 Created`
+
+```json
+{
+  "id": 103,
+  "name": "Priya Sharma",
+  "email": "priya@example.com",
+  "status": "active"
+}
+```
+
+### Response Fields
+
+| Field | Data Type | Description |
+|---|---|---|
+| id | Integer | Unique identifier assigned to the new user. |
+| name | String | Name of the created user. |
+| email | String | Email address associated with the user. |
+| status | String | Current status of the user. |
+
+### Error Responses
+
+| Status Code | Description |
+|---|---|
+| 400 | Bad Request. Required fields are missing or the request contains invalid data. |
+| 401 | Unauthorized. Authentication token is missing or invalid. |
+
+
 ## 7. Notes
 
 - All request and response bodies use JSON.
