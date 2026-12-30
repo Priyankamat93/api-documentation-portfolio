@@ -272,7 +272,53 @@ Accept: application/json
 | 401 | Unauthorized. Authentication token is missing or invalid. |
 | 404 | Not Found. The specified user does not exist. |
 
-## 8. Notes
+
+## 8. Delete an Existing User
+
+Deletes an existing user record from the system.
+
+**HTTP Method:** `DELETE`
+
+**Endpoint:** `/users/{userId}`
+
+### Path Parameters
+
+| Parameter | Data Type | Required | Description |
+|---|---|---|---|
+| userId | Integer | Yes | Unique identifier of the user to delete. |
+
+### Request Headers
+
+| Header | Required | Description |
+|---|---|---|
+| Authorization | Yes | Bearer token used to authenticate the request. |
+| Accept | No | Specifies the expected response format. |
+
+### Example Request
+
+The following example deletes the user with ID 103.
+
+```http
+DELETE /v1/users/103 HTTP/1.1
+Host: api.example.com
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Accept: application/json
+```
+
+### Example Response
+
+**Status Code:** `204 No Content`
+
+The API successfully deletes the specified user and returns no response body.
+
+### Error Responses
+
+| Status Code | Description |
+|---|---|
+| 401 | Unauthorized. Authentication token is missing or invalid. |
+| 404 | Not Found. The specified user does not exist. |
+
+## 9. Notes
 
 - All request and response bodies use JSON.
 - Authentication is required for protected endpoints.
