@@ -187,8 +187,68 @@ Accept: application/json
 | 400 | Bad Request. Required fields are missing or the request contains invalid data. |
 | 401 | Unauthorized. Authentication token is missing or invalid. |
 
+## 7. Retrieve a Specific User
 
-## 7. Update an Existing User
+Retrieves the details of a specific user using the user's unique identifier.
+
+**HTTP Method:** `GET`
+
+**Endpoint:** `/users/{userId}`
+
+### Path Parameters
+
+| Parameter | Data Type | Required | Description |
+|---|---|---|---|
+| userId | Integer | Yes | Unique identifier of the user to retrieve. |
+
+### Request Headers
+
+| Header | Required | Description |
+|---|---|---|
+| Authorization | Yes | Bearer token used to authenticate the request. |
+| Accept | No | Specifies the expected response format. |
+
+### Example Request
+
+The following example retrieves the user with ID 103.
+
+```http
+GET /v1/users/103 HTTP/1.1
+Host: api.example.com
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Accept: application/json
+```
+
+### Example Response
+
+**Status Code:** `200 OK`
+
+```json
+{
+  "id": 103,
+  "name": "Priya Sharma",
+  "email": "priya@example.com",
+  "status": "active"
+}
+```
+
+### Response Fields
+
+| Field | Data Type | Description |
+|---|---|---|
+| id | Integer | Unique identifier of the user. |
+| name | String | Name of the user. |
+| email | String | Email address of the user. |
+| status | String | Current status of the user. |
+
+### Error Responses
+
+| Status Code | Description |
+|---|---|
+| 401 | Unauthorized. Authentication token is missing or invalid. |
+| 404 | Not Found. The specified user does not exist. |
+
+## 8. Update an Existing User
 
 Updates selected fields of an existing user record. Only the fields included in the request body are modified.
 
@@ -273,7 +333,7 @@ Accept: application/json
 | 404 | Not Found. The specified user does not exist. |
 
 
-## 8. Delete an Existing User
+## 9. Delete an Existing User
 
 Deletes an existing user record from the system.
 
@@ -318,7 +378,7 @@ The API successfully deletes the specified user and returns no response body.
 | 401 | Unauthorized. Authentication token is missing or invalid. |
 | 404 | Not Found. The specified user does not exist. |
 
-## 9. Notes
+## 10. Notes
 
 - All request and response bodies use JSON.
 - Authentication is required for protected endpoints.
