@@ -188,7 +188,91 @@ Accept: application/json
 | 401 | Unauthorized. Authentication token is missing or invalid. |
 
 
-## 7. Notes
+## 7. Update an Existing User
+
+Updates selected fields of an existing user record. Only the fields included in the request body are modified.
+
+**HTTP Method:** `PATCH`
+
+**Endpoint:** `/users/{userId}`
+
+### Path Parameters
+
+| Parameter | Data Type | Required | Description |
+|---|---|---|---|
+| userId | Integer | Yes | Unique identifier of the user to update. |
+
+### Request Headers
+
+| Header | Required | Description |
+|---|---|---|
+| Authorization | Yes | Bearer token used to authenticate the request. |
+| Content-Type | Yes | Specifies the request body format as `application/json`. |
+| Accept | No | Specifies the expected response format. |
+
+### Request Body
+
+The API accepts a JSON object containing one or more fields to update.
+
+All fields are optional because PATCH supports partial updates.
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| name | String | No | Updated name of the user. |
+| email | String | No | Updated email address of the user. |
+| status | String | No | Updated status of the user. Accepted values are `active` and `inactive`. |
+
+### Example Request
+
+The following example updates the email address of user 103.
+
+```http
+PATCH /v1/users/103 HTTP/1.1
+Host: api.example.com
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json
+Accept: application/json
+```
+
+**Request Body:**
+
+```json
+{
+  "email": "priya.new@example.com"
+}
+```
+
+### Example Response
+
+**Status Code:** `200 OK`
+
+```json
+{
+  "id": 103,
+  "name": "Priya Sharma",
+  "email": "priya.new@example.com",
+  "status": "active"
+}
+```
+
+### Response Fields
+
+| Field | Data Type | Description |
+|---|---|---|
+| id | Integer | Unique identifier of the user. |
+| name | String | Current name of the user. |
+| email | String | Current email address of the user. |
+| status | String | Current status of the user. |
+
+### Error Responses
+
+| Status Code | Description |
+|---|---|
+| 400 | Bad Request. The request contains invalid data. |
+| 401 | Unauthorized. Authentication token is missing or invalid. |
+| 404 | Not Found. The specified user does not exist. |
+
+## 8. Notes
 
 - All request and response bodies use JSON.
 - Authentication is required for protected endpoints.
