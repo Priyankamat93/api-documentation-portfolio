@@ -274,7 +274,7 @@ Updates selected fields of an existing user record. Only the fields included in 
 
 The API accepts a JSON object containing one or more fields to update.
 
-All fields are optional because PATCH supports partial updates.
+All individual fields are optional because PATCH supports partial updates. However, the request body must contain at least one field to update.
 
 | Field | Data Type | Required | Description |
 |---|---|---|---|
