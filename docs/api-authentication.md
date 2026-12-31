@@ -49,15 +49,17 @@ The following requirements apply to authenticated API requests:
 
 ## 5. Authentication Errors
 
-The API may return HTTP 401 Unauthorized when authentication fails.
+The API returns HTTP 401 Unauthorized when a request cannot be authenticated.
 
-Common scenarios include:
+Possible authentication failure scenarios include:
 
 | Scenario | HTTP Status | Description |
 |---|---|---|
-| Missing token | 401 | Authorization header is not provided. |
-| Invalid token | 401 | The supplied token is invalid. |
-| Expired token | 401 | The access token has expired. |
+| Missing token | 401 | The Authorization header is not provided. |
+| Invalid token | 401 | The supplied access token cannot be authenticated. |
+| Expired token | 401 | The supplied access token has expired. |
+
+Note: These scenarios are illustrative examples. The OpenAPI specification defines the general 401 Unauthorized response but does not separately define each authentication failure condition.
 
 ## 6. Troubleshooting
 
@@ -77,7 +79,20 @@ If an API request returns an authentication error:
 - Use HTTPS when communicating with the API.
 - Replace expired tokens according to the authentication provider's process.
 
-## 8. Important Note
+## 8. Authentication Scope and Limitations
+
+The sample API specification defines the HTTP Bearer authentication requirement using JWT.
+
+However, the following authentication mechanisms are outside the scope of this project:
+
+- Access token generation and issuance.
+- Token expiration policies.
+- Token refresh and renewal workflows.
+- Token issuer and audience validation.
+
+Developers must obtain valid access tokens through an external authentication provider. No authentication provider or token-generation endpoint is implemented in this sample.
+
+## 9. Important Note
 
 This is a fictional API created for technical-writing portfolio demonstration purposes.
 
