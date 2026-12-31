@@ -33,9 +33,19 @@ The specification is structured and validated using Swagger Editor.
 
 [View OpenAPI YAML](openapi/user-management.yaml)
 
-### 3. Developer and SDK Documentation
+### 3. Developer Quickstart Guide
 
-A planned developer-focused guide covering installation, configuration and API usage.
+A developer-focused guide explaining how to get started with the User Management API, prepare requests, authenticate, retrieve user records, create users and update existing user information.
+
+[View Developer Quickstart Guide](docs/developer-quickstart.md)
+
+## Documentation Resources
+
+| Resource | Description |
+|---|---|
+| [API Reference](docs/user-management-api.md) | Detailed API endpoint documentation. |
+| [Developer Quickstart](docs/developer-quickstart.md) | Developer integration and usage instructions. |
+| [OpenAPI Specification](openapi/user-management.yaml) | Machine-readable API definition. |
 
 ## Project Note
 
