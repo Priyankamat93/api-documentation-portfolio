@@ -46,6 +46,8 @@ A developer-focused guide explaining how to get started with the User Management
 | [API Reference](docs/user-management-api.md) | Detailed API endpoint documentation. |
 | [Developer Quickstart](docs/developer-quickstart.md) | Developer integration and usage instructions. |
 | [OpenAPI Specification](openapi/user-management.yaml) | Machine-readable API definition. |
+| [API Error Handling Guide](docs/api-error-handling.md) | HTTP error responses, troubleshooting and recommended handling. |
+| [API Validation Guide](docs/api-validation.md) | OpenAPI specification validation using Swagger Editor. |
 
 ## Project Note
 
