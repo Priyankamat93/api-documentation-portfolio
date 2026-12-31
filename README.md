@@ -48,6 +48,7 @@ A developer-focused guide explaining how to get started with the User Management
 | [OpenAPI Specification](openapi/user-management.yaml) | Machine-readable API definition. |
 | [API Error Handling Guide](docs/api-error-handling.md) | HTTP error responses, troubleshooting and recommended handling. |
 | [API Validation Guide](docs/api-validation.md) | OpenAPI specification validation using Swagger Editor. |
+| [API Authentication Guide](docs/api-authentication.md) | Bearer token authentication, JWT requirements and troubleshooting. |
 
 ## Project Note
 
