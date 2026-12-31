@@ -66,10 +66,19 @@ paths:
                       totalPages:
                         type: integer
                         example: 5
-        '400':
-          description: Invalid pagination parameters
-        '401':
-          description: Unauthorized
+'400':
+  description: Invalid pagination parameters
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/ErrorResponse'
+
+'401':
+  description: Unauthorized
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/ErrorResponse'
 
     post:
       summary: Create a user
