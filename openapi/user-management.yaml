@@ -219,4 +219,20 @@ components:
           enum:
             - active
             - inactive
-
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              example: INVALID_REQUEST
+            message:
+              type: string
+              example: The request contains invalid information.
