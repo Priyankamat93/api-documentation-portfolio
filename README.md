@@ -49,6 +49,7 @@ A developer-focused guide explaining how to get started with the User Management
 | [API Error Handling Guide](docs/api-error-handling.md) | HTTP error responses, troubleshooting and recommended handling. |
 | [API Validation Guide](docs/api-validation.md) | OpenAPI specification validation using Swagger Editor. |
 | [API Authentication Guide](docs/api-authentication.md) | Bearer token authentication, JWT requirements and troubleshooting. |
+| [Changelog](CHANGELOG.md) | Version history and documentation updates. |
 
 ## Project Note
 
