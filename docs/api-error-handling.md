@@ -105,9 +105,7 @@ When an API request fails, follow these steps:
 
 ## 5. Error Response Format
 
-A structured JSON error response can help developers identify and troubleshoot issues.
-
-The following is an illustrative response format proposed for this portfolio project. It is not yet defined as an API response contract in the OpenAPI specification.
+The OpenAPI specification defines a reusable `ErrorResponse` schema for the documented 400, 401, and 404 responses. The following example illustrates that schema.
 
 **Example:**
 
@@ -126,6 +124,8 @@ The following is an illustrative response format proposed for this portfolio pro
 | code | String | Identifies the type of error. |
 | message | String | Describes the reason for the failure. |
 
+**Note:** The API is a fictional portfolio sample and has no live backend. The example shows the response structure documented in the OpenAPI specification; it does not verify an actual runtime response.
+
 ## 6. Best Practices for Developers
 
 - Always check the HTTP status code before processing a response.
@@ -141,7 +141,7 @@ The following is an illustrative response format proposed for this portfolio pro
 - The API uses Bearer Token authentication.
 - Request and response examples use JSON where applicable.
 - Error responses documented here are based on the fictional User Management API.
-- The proposed JSON error structure requires alignment with the OpenAPI specification before it can be treated as a formal API contract.
+- The 500 response is a general troubleshooting reference and is not defined in the OpenAPI specification.
 - This API is a fictional portfolio project and is not connected to a live backend.
 
 ---
