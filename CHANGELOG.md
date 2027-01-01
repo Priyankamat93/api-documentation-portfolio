@@ -1,7 +1,13 @@
-
 # Changelog
 
 All notable changes to the User Management API documentation are recorded in this file.
+
+## [Unreleased] - 2027-01-01
+
+### Updated
+- Aligned the API Error Handling Guide with the reusable `ErrorResponse` schema defined in the OpenAPI specification.
+- Clarified that the sample access-token values are placeholders and that the project does not provide a live authentication provider or token-generation endpoint.
+- Clarified that illustrative examples do not represent verified runtime responses from a live API.
 
 ## [1.0.0] - 2026-12-31
 
