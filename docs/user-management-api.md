@@ -1,4 +1,3 @@
-
 # User Management API
 
 ## 1. Overview
@@ -36,7 +35,6 @@ Requests without a valid access token may receive an HTTP `401 Unauthorized` res
 | POST | `/users` | Create a new user |
 | PATCH | `/users/{userId}` | Update an existing user |
 | DELETE | `/users/{userId}` | Delete a user |
-
 
 ## 5. Retrieve All Users
 
@@ -112,7 +110,6 @@ Accept: application/json
 |---|---|
 | 400 | Invalid pagination parameters. |
 | 401 | Unauthorized. |
-
 
 ## 6. Create a New User
 
@@ -332,7 +329,6 @@ Accept: application/json
 | 401 | Unauthorized. Authentication token is missing or invalid. |
 | 404 | Not Found. The specified user does not exist. |
 
-
 ## 9. Delete an Existing User
 
 Deletes an existing user record from the system.
@@ -380,6 +376,7 @@ The API successfully deletes the specified user and returns no response body.
 
 ## 10. Notes
 
-- All request and response bodies use JSON.
+- Request and response bodies use JSON where a body is defined.
+- The successful `DELETE` response (`204 No Content`) does not include a response body.
 - Authentication is required for protected endpoints.
 - The examples in this document are illustrative and do not represent a live API implementation.
