@@ -12,12 +12,12 @@ The examples use HTTP requests and JSON payloads.
 
 ## 2. Prerequisites
 
-Before working with the API, ensure that you have:
+Before working with the API examples, ensure that you have:
 
 - Basic knowledge of REST APIs and HTTP methods.
 - Familiarity with JSON.
 - An API client such as Postman or an equivalent HTTP testing tool.
-- A valid access token for the fictional API environment.
+- An understanding that the access-token value shown in the examples is a placeholder. This sample project does not provide a live token or authentication environment.
 
 ## 3. API Base URL
 
@@ -33,9 +33,9 @@ For example:
 
 ## 4. Authentication
 
-The API uses Bearer Token authentication.
+The API specification defines HTTP Bearer authentication using JWT.
 
-Include the access token in the Authorization header of every protected request.
+Include an access token in the Authorization header of each protected request.
 
 ### Example
 
@@ -43,9 +43,9 @@ Include the access token in the Authorization header of every protected request.
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-Replace `YOUR_ACCESS_TOKEN` with a valid access token supplied by the API environment.
+In this fictional sample, `YOUR_ACCESS_TOKEN` is a placeholder. No live authentication provider or token-generation endpoint is included in the project, so the examples cannot be executed against a real service.
 
-**Important:** Never expose access tokens in publicly accessible code repositories or share them with unauthorised users.
+**Important:** Never expose real access tokens in publicly accessible code repositories or share them with unauthorised users.
 
 Requests without valid authentication credentials may return:
 
@@ -141,7 +141,7 @@ Accept: application/json
 }
 ```
 
-The response confirms that the user record has been created.
+The response illustrates the user representation defined for this sample API.
 
 ## 7. Updating a User
 
@@ -184,7 +184,7 @@ Accept: application/json
 }
 ```
 
-Only the supplied field is updated. Other user information remains unchanged.
+Only the supplied field is updated. Other user information remains unchanged, as described by this sample API.
 
 ## 8. Deleting a User
 
@@ -230,7 +230,7 @@ Verify that:
 
 - The Authorization header is included.
 - The Bearer prefix is present.
-- The access token is valid.
+- The access token is valid. In a real implementation, obtain it from the service's authentication provider.
 
 ### Receiving a 400 Bad Request response
 
