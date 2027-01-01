@@ -28,7 +28,7 @@ Include the access token in the Authorization header of each API request.
 ### Example
 
 ```http
-GET /users HTTP/1.1
+GET /v1/users HTTP/1.1
 Host: api.example.com
 Authorization: Bearer YOUR_ACCESS_TOKEN
 Accept: application/json
